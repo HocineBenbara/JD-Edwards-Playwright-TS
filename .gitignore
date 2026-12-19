@@ -8,7 +8,6 @@ test-results/
 .auth/
 
 # Private backups and local sessions
-.claude/
 .explore/
 .private-archive/
 blob-report/

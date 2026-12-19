@@ -6,12 +6,14 @@ const root = path.resolve(__dirname, '..');
 const envFile = path.join(root, '.env');
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 const secrets = ['JDE_PASSWORD', 'JDE_USER', 'JDE_URL', 'AIS_URL'].map(k => process.env[k]).filter(x => x && x.length >= 6);
-const skip = ['.git', 'node_modules', 'Test_Results', '.private-archive', '.vscode', '.idea', '.claude', '.explore'];
+const skip = ['.git', 'node_modules', 'Test_Results', '.private-archive', '.vscode', '.idea', '.explore'];
 const files = [];
 function inspect(dir) {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
     if (skip.includes(item.name) || item.name.startsWith('.env')) continue;
     const file = path.join(dir, item.name);
+    if (dir === root && item.isDirectory() && item.name.startsWith('.') &&
+        require('node:child_process').spawnSync('git', ['check-ignore', '-q', '--', item.name + '/'], { cwd: root }).status === 0) continue;
     assert(!item.isSymbolicLink(), file);
     if (item.isDirectory()) { inspect(file); continue; }
     assert(/\.(?:ts|cjs|json|md|cmd|yml|env|gitignore)$/.test(item.name), 'Unexpected file type: ' + file);
