@@ -1,0 +1,27 @@
+name: Playwright JDE
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      JDE_URL: ${{ secrets.JDE_URL }}
+      JDE_ENTRY_URL: ${{ secrets.JDE_ENTRY_URL }}
+      JDE_USER: ${{ secrets.JDE_USER }}
+      JDE_PASSWORD: ${{ secrets.JDE_PASSWORD }}
+      JDE_SUPPLIER: ${{ vars.JDE_SUPPLIER }}
+      JDE_BRANCH: ${{ vars.JDE_BRANCH }}
+      JDE_ITEM: ${{ vars.JDE_ITEM }}
+      JDE_ALLOW_MUTATIONS: ${{ vars.JDE_ALLOW_MUTATIONS }}
+      JDE_LOGIN_SUCCESS_SELECTOR: ${{ vars.JDE_LOGIN_SUCCESS_SELECTOR }}
+      JDE_IGNORE_HTTPS_ERRORS: ${{ vars.JDE_IGNORE_HTTPS_ERRORS }}
+      JDE_AUTO_LANGUAGE: ${{ vars.JDE_AUTO_LANGUAGE }}
+      JDE_RETRY_SCRIPTS: ${{ vars.JDE_RETRY_SCRIPTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      # Evidence stays on the runner: Test_Results is private and never uploaded.
+      - run: npm test

@@ -1,0 +1,35 @@
+node_modules/
+playwright-report/
+test-results/
+Test_Results/
+.env*
+.auth/
+
+# Private backups and local sessions
+.claude/
+.explore/
+.private-archive/
+blob-report/
+playwright/.cache/
+session.json
+storageState.json
+
+# Raw evidence must never be committed
+*.webm
+*.har
+*.zip
+*.pem
+*.key
+*.cookies
+
+# Temporary files
+*.log
+*.tmp
+*.tsbuildinfo
+~$*.xlsx
+Thumbs.db
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/

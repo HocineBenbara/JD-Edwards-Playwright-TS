@@ -1,0 +1,77 @@
+# Scénarios / Scenarios
+
+Matrice générée depuis [cas.json](cas.json). La colonne « Ancien ID » donne l’identifiant avant l’alignement sur le projet SAP.
+
+| ID | Ancien ID | Module | Application | Titre / Title | Données / Data | Étapes / Steps | Résultat attendu / Expected |
+|---|---|---|---|---|---|---|---|
+| TC001 | TC003 | Authentification | Sign-in page | Check the sign-in form | Aucune | Ouvrir la page de connexion directe. | Page HTTPS « JD Edwards », champs utilisateur et mot de passe modifiables, bouton Sign In actif, formulaire en POST. |
+| TC002 | TC004 | Authentification | Sign-in page | Type credentials with the keyboard and mask the password | QA_AUTO_ID et mot de passe fictif | Saisir l’utilisateur, Tab, saisir le mot de passe touche par touche puis l’effacer. | Focus sur le mot de passe, saisie masquée, effacement sans toucher l’utilisateur. Aucune soumission. |
+| TC003 | TC005 | Authentification | Sign-in page | Offer French and English for automatic logon | Liste Automatic Logon | Ouvrir la liste des langues. | Options French et English actives. |
+| TC004 | TC006 | Authentification | Sign-in page | Check the sign-in destination without sending data | Identifiants fictifs, réseau intercepté | Bloquer toutes les requêtes puis cliquer sur Sign In. | Le POST préparé par Chromium vise une URL HTTPS. Rien n’est transmis. |
+| TC005 | TC028 | Authentification | Sign-in page | Limit the password input length | Mot de passe fictif long | Saisir plus de dix caractères. | maxlength 10, valeur tronquée à dix caractères et masquée. |
+| TC006 | TC029 | Authentification | EnterpriseOne | Sign in again after an explicit sign-out | Connexion automatique | Se connecter, Sign Out, rouvrir la page puis se reconnecter. | Formulaire exigé après Sign Out puis Navigator et zone applicative visibles. |
+| TC007 | TC009 | Address Book | P01012 Work With Addresses | Display the address book and filter by number | Numéro lu dans la grille | Find, puis filtrer Address Number sur la première ligne. | Address Number et Alpha Name renseignés, une seule ligne après filtre. |
+| TC008 | TC017 | Address Book | P01012 Work With Addresses | Search for a unique name with no result | Alpha Name QA_AUTO_<horodatage> | Filtrer Alpha Name puis Find. | Grille vide et message « No records found. ». |
+| TC009 | TC018 | Address Book | P01012 Work With Addresses | Load the next page of addresses | Sans filtre | Find puis Next. | Lignes ajoutées sous les lignes initiales, première ligne inchangée. |
+| TC010 | TC027 | Address Book | P01012 Work With Addresses | Display address details | Display Address coché | Cocher Display Address puis Find. | Colonnes Address Line 1 et City présentes. |
+| TC011 |  | Address Book | P01012 Work With Addresses | Filter the address book by search type | Search Type V | Saisir V dans Search Type puis Find. | Toutes les lignes chargées ont Sch Typ = V. |
+| TC012 | TC020 | Address Book | P01012 Address Book Revision | Create and update a QA address | Adresse QA_AUTO_AB_<horodatage>, type V, BU 1, Cat. 05 = 741 | Ajouter l’adresse, relever le numéro attribué, la retrouver, renommer en _UPD, vérifier, puis la supprimer. | Numéro attribué ; nouveau nom visible dans Work With Addresses ; adresse supprimée (aucun enregistrement). |
+| TC013 | TC010 | Clients | P03013 Work With Customer Master | Display the customer master and filter by number | Numéro lu dans la grille | Find, puis filtrer Address Number. | Address Number et Alpha Name renseignés, une seule ligne par société après filtre. |
+| TC014 |  | Clients | P03013 Work With Customer Master | Filter customers by alpha name | Alpha Name lu dans la grille | Filtrer Alpha Name avec le joker *nom* sur le nom de la première ligne. | Toutes les lignes contiennent ce nom. |
+| TC015 |  | Clients | P03013 Work With Customer Master | Search for an unknown customer number | Address Number 99999999 | Filtrer Address Number puis Find. | Grille vide et « No records found. ». |
+| TC016 |  | Clients | P03013 Customer Master Revision | Open the customer master revision without saving | Première ligne de la grille | Sélectionner la ligne, Select, puis Cancel. | Customer Master Revision affiche le même numéro en lecture seule. Retour sans enregistrement. |
+| TC017 | TC021 | Clients | P01012, P03013 Customer Master Revision | Create and update a QA customer | Adresse QA_AUTO_CU_<horodatage>, type C | Créer l’adresse (chaînage vers le client), cocher Hold Invoices, rouvrir et vérifier, puis supprimer client et adresse. | Client créé avec le numéro de l’adresse ; Hold Invoices cochée à la réouverture ; données supprimées. |
+| TC018 | TC011 | Fournisseurs | P04012 Work With Supplier Master | Display the supplier master and filter by number | Numéro lu dans la grille | Find, puis filtrer Address Number. | Address Number et Alpha Name renseignés, une seule ligne après filtre. |
+| TC019 |  | Fournisseurs | P04012 Work With Supplier Master | Filter suppliers by alpha name | Alpha Name lu dans la grille | Filtrer Alpha Name avec le joker *nom* sur le nom de la première ligne. | Toutes les lignes contiennent ce nom. Sch Typ = V. |
+| TC020 |  | Fournisseurs | P04012 Supplier Master Revision | Open the supplier master revision without saving | Première ligne de la grille | Sélectionner la ligne, Select, puis Cancel. | Supplier Master Revision affiche le même numéro en lecture seule. Retour sans enregistrement. |
+| TC021 | TC022 | Fournisseurs | P01012, P04012 Supplier Master Revision | Create and update a QA supplier | Adresse QA_AUTO_SU_<horodatage>, type V | Créer l’adresse puis le fournisseur, mettre Hold Payment = Y, rouvrir et vérifier, puis supprimer fournisseur et adresse. | Fournisseur créé sur l’adresse ; Hold Payment = Y à la réouverture ; données supprimées. |
+| TC022 | P2P-05 | Fournisseurs | P01012, P4310 Order Header | Reject an unknown supplier on a purchase order | Fournisseur 99999998 (absent du carnet d’adresses) | Vérifier que le numéro n’existe pas, le saisir sur une nouvelle commande, valider, puis annuler. | « Invalid Long Address Number » ; OK refusé ; aucune commande enregistrée. |
+| TC023 | TC012 | Articles et stocks | P4101 Work With Item Master Browse | Display the item master | Sans filtre | Find. | Item Number et Description renseignés. |
+| TC024 |  | Articles et stocks | P4101 Work With Item Master Browse | Find an item by number | Item Number lu dans la grille | Filtrer Item Number puis Find. | Toutes les lignes portent ce numéro. |
+| TC025 |  | Articles et stocks | P4101 Work With Item Master Browse | Search for an unknown item number | Item Number QA_AUTO_<horodatage> | Filtrer Item Number puis Find. | Grille vide et « No records found. ». |
+| TC026 | TC025 | Articles et stocks | P41202 Work With Item Availability | Check item availability by location | Article lu dans P4101 | Saisir l’article dans P41202 puis Find. | Location et Branch/Plant renseignés, On Hand et Available numériques. |
+| TC027 | TC030 | Articles et stocks | P41202 Work With Item Availability | Reject an availability search without item number | Item Number vide | Vider Item Number puis Find. | 1 erreur, Blanks Invalid, curseur sur Item Number, grille vide. |
+| TC028 |  | Articles et stocks | P41202 Work With Item Availability | Reject an unknown item in availability | Item Number QA_AUTO_999 | Saisir l’article puis Find. | 1 erreur, Item Number Invalid, grille vide. |
+| TC029 |  | Articles et stocks | P4101 Work With Item Master Browse | Filter items by stocking type | Stocking Type S | Filtrer Stocking Type puis Find. | Toutes les lignes chargées ont Stocking Type = S. |
+| TC030 | TC007 | Achats | P4310 Work With Order Headers | Open the purchase order inquiry with Fast Path | Fast Path P4310 | Saisir P4310 dans Fast Path. | Formulaire W4310I « Work With Order Headers » et bouton Find visibles. |
+| TC031 | TC013 | Achats | P4310 Work With Order Headers | Display purchase order headers | Sans filtre | Find. | Order Number et Supplier Number renseignés. |
+| TC032 | TC026 | Achats | P4310 Order Header | Compare the order list with the order header form | Première commande | Sélectionner la première commande, Select, puis Cancel. | Order Header affiche le même numéro de commande en lecture seule et le même fournisseur. |
+| TC033 |  | Achats | P4310 Work With Order Headers | Filter purchase orders by supplier | Supplier lu dans la grille | Saisir Supplier dans l’en-tête puis Find. | Toutes les lignes portent ce Supplier Number. |
+| TC034 |  | Achats | P4310 Work With Order Headers | Search for an unknown purchase order | Order Number 99999999 | Saisir Order Number puis Find. | Grille vide et « No records found. ». |
+| TC035 | TC019 | Achats | P4312 Work With Purchase Orders to Receive | Check the receipt search fields | Aucune | Ouvrir P4312. | Champs Order Number et Item Number modifiables. |
+| TC036 | TC002 | Achats | P4310, P4312, P43250, P4314, P0411 | Procure-to-Pay: purchase order to voucher | Dépôt M30, fournisseur 4343, article 230, facture QA_AUTO_INV_<horodatage> | Créer la commande (P2P-01), réceptionner et passer TRAN → STK (P2P-02), rapprocher la facture (P2P-03), retrouver le voucher dans P0411 (P2P-04). | Numéros de commande, de réception et de voucher attribués ; voucher PV du fournisseur pour le montant reçu. |
+| TC037 | P2P-06 | Achats | P4310, P4312 Purchase Order Receipts | Check over-receipt tolerance | Commande QA_AUTO_PO de 1 unité de l’article 210 (tolérance de réception) | Créer la commande, réceptionner 5 unités avec montant recalculé, valider, puis annuler. | « Value Exceeds Tolerance » ; réception refusée ; commande toujours à réceptionner. |
+| TC038 | TC014 | Ventes | P4210 Customer Service Inquiry | Display sales order lines and statuses | Sans filtre | Find. | Order Number, Last Status, Next Status et Line Number renseignés. |
+| TC039 |  | Ventes | P4210 Customer Service Inquiry | Filter sales lines by order number | Order Number lu dans la grille | Saisir Order Number dans l’en-tête puis Find. | Toutes les lignes portent ce numéro. |
+| TC040 |  | Ventes | P4210 Customer Service Inquiry | Check sales order status codes | Order Type SO | Find. | Or Ty = SO, Last Status sur trois chiffres, Next Status sur trois chiffres ou vide seulement si Last Status = 999. |
+| TC041 |  | Ventes | P4210 Customer Service Inquiry | Search for an unknown sales order | Order Number 99999999 | Saisir Order Number puis Find. | Grille vide et « No records found. ». |
+| TC042 | TC023 | Ventes | P4210 Sales Order Entry | Create a test sales order | Client 1001, article 1001, dépôt M30, Customer PO QA_AUTO_SO_<horodatage> | Saisir l’en-tête, une ligne, placer la commande, puis la retrouver par Customer PO. | Numéro de commande attribué ; commande unique du client 1001 avec un statut sur 3 chiffres. |
+| TC043 | TC015 | Comptabilité | P0411 Supplier Ledger Inquiry | Display the supplier ledger | Sans filtre | Find. | Document Number, Gross Amount, Open Amount et Pay Stat renseignés. |
+| TC044 |  | Comptabilité | P0411 Supplier Ledger Inquiry | Check open and gross amounts on vouchers | Lignes chargées | Find. | \|Open Amount\| ≤ \|Gross Amount\| et Pay Stat P sans montant ouvert. |
+| TC045 |  | Comptabilité | P0411 Supplier Ledger Inquiry | Filter the supplier ledger by supplier | Supplier Number lu dans la grille | Saisir Supplier Number dans l’en-tête puis Find. | Toutes les lignes portent ce fournisseur. |
+| TC046 | TC016 | Comptabilité | P03B2002 Customer Ledger Inquiry | Display the customer ledger | Sans filtre | Find. | Document Number, Gross Amount et Open Amount renseignés. |
+| TC047 |  | Comptabilité | P03B2002 Customer Ledger Inquiry | Check open and gross amounts on invoices | Lignes chargées | Find. | \|Open Amount\| ≤ \|Gross Amount\| sur chaque ligne chargée. |
+| TC048 |  | Comptabilité | P03B2002 Customer Ledger Inquiry | Filter the customer ledger by customer | Customer Number lu dans la grille | Saisir le client dans l’en-tête puis Find. | Toutes les lignes portent ce client. |
+| TC049 |  | Comptabilité | P0411 Supplier Ledger Inquiry | Search for an unknown voucher number | Document Number 99999999 | Filtrer Document Number puis Find. | Aucune donnée : « No records found. » ou une seule ligne vide (comportement observé de P0411). |
+| TC050 | TC024 | Comptabilité | P03B2002 Standard Invoice Entry | Create a test invoice | Client 1001, société 00200, 100.00, compte 27.5010, remarque QA_AUTO_AR_<horodatage> | Saisir la facture et sa ventilation G/L, puis la retrouver dans le grand livre clients par remarque. | Facture RI unique de 100.00 pour le client 1001. |
+| TC051 |  | Contrôles | Session | Sign in with an isolated browser | Processus enfant | Exécuter TC030 dans un processus et un navigateur indépendants. | Connexion automatique, TC030 réussi avec rapport, capture et vidéo. |
+| TC052 |  | Contrôles | Session | Reuse the live session across tests | Processus enfant | Exécuter TC030 et TC031 dans le même worker. | Une seule connexion EnterpriseOne pour les deux tests. |
+| TC053 |  | Contrôles | Navigator | Return to an application from the Open Applications menu | P01012 puis P4310 | Ouvrir deux applications puis revenir à P01012 par Open Applications. | Le formulaire Work With Addresses redevient actif. |
+| TC054 |  | Contrôles | P01012 | Isolate filters between tests | Alpha Name QA_AUTO_ | Filtrer, fermer le formulaire puis rouvrir P01012. | Le filtre QA_AUTO_ est vide à la réouverture et la grille se remplit. |
+| TC055 |  | Contrôles | Preuves | Recover after an intentional failure | PROBE055 | Exécuter PROBE055 puis TC030 et TC031. | Échec attendu de PROBE055 avec preuves, puis reprise réussie. |
+| TC056 |  | Contrôles | Rapports | Verify individual test reports | TC007 à TC010 | Exécuter quatre scénarios. | Un rapport, une capture et une vidéo valides par scénario. |
+| TC057 |  | Contrôles | Rapports | Open screenshot and video links | TC030 | Ouvrir les liens du rapport. | La capture et la vidéo se chargent. |
+| TC058 |  | Contrôles | Rapports | Review the video for exposed credentials | TC030 | Visionner la vidéo et donner un verdict (JDE_REVIEW=1). | Aucun identifiant ni mot de passe visible. Ignoré sans revue humaine. |
+| TC059 |  | Contrôles | Rapports | Preserve evidence across test runs | TC030 deux fois | Comparer les empreintes SHA-256. | Fichiers distincts, preuves initiales intactes. |
+| TC060 |  | Contrôles | Rapports | Verify the results folder structure | Test_Results | Inspecter les dossiers. | Playwright, Reports, Screenshots, Traces et Videos uniquement, extensions conformes. |
+| TC061 | TC001 | Authentification | EnterpriseOne | Login | Connexion automatique | Se connecter dans un contexte vierge. | Navigator visible, zone applicative chargée. |
+| TC062 | TC008 | Authentification | EnterpriseOne | Logout | Connexion automatique | Se connecter puis Sign Out. | Retour au formulaire de connexion, Navigator masqué. |
+
+## Objectifs Procure-to-Pay (TC036)
+
+| Objectif | Étapes | Résultat attendu |
+|---|---|---|
+| P2P-01 | P4310 : saisir fournisseur, dépôt, article, quantité ; valider | Numéro de commande généré, présent dans F4301 (AIS) |
+| P2P-02 | P4312 : réceptionner la commande complète | Réception enregistrée |
+| P2P-03 | P4314 : rapprocher la facture avec la réception | Voucher créé et lié à la commande |
+| P2P-04 | P0411 : consulter le voucher | Fournisseur exact |

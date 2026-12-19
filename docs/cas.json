@@ -1,0 +1,622 @@
+[
+    {
+        "id": "TC001",
+        "module": "Authentification",
+        "app": "Sign-in page",
+        "title": "Check the sign-in form",
+        "data": "Aucune",
+        "steps": "Ouvrir la page de connexion directe.",
+        "expected": "Page HTTPS « JD Edwards », champs utilisateur et mot de passe modifiables, bouton Sign In actif, formulaire en POST.",
+        "legacy": "TC003"
+    },
+    {
+        "id": "TC002",
+        "module": "Authentification",
+        "app": "Sign-in page",
+        "title": "Type credentials with the keyboard and mask the password",
+        "data": "QA_AUTO_ID et mot de passe fictif",
+        "steps": "Saisir l’utilisateur, Tab, saisir le mot de passe touche par touche puis l’effacer.",
+        "expected": "Focus sur le mot de passe, saisie masquée, effacement sans toucher l’utilisateur. Aucune soumission.",
+        "legacy": "TC004"
+    },
+    {
+        "id": "TC003",
+        "module": "Authentification",
+        "app": "Sign-in page",
+        "title": "Offer French and English for automatic logon",
+        "data": "Liste Automatic Logon",
+        "steps": "Ouvrir la liste des langues.",
+        "expected": "Options French et English actives.",
+        "legacy": "TC005"
+    },
+    {
+        "id": "TC004",
+        "module": "Authentification",
+        "app": "Sign-in page",
+        "title": "Check the sign-in destination without sending data",
+        "data": "Identifiants fictifs, réseau intercepté",
+        "steps": "Bloquer toutes les requêtes puis cliquer sur Sign In.",
+        "expected": "Le POST préparé par Chromium vise une URL HTTPS. Rien n’est transmis.",
+        "legacy": "TC006"
+    },
+    {
+        "id": "TC005",
+        "module": "Authentification",
+        "app": "Sign-in page",
+        "title": "Limit the password input length",
+        "data": "Mot de passe fictif long",
+        "steps": "Saisir plus de dix caractères.",
+        "expected": "maxlength 10, valeur tronquée à dix caractères et masquée.",
+        "legacy": "TC028"
+    },
+    {
+        "id": "TC006",
+        "module": "Authentification",
+        "app": "EnterpriseOne",
+        "title": "Sign in again after an explicit sign-out",
+        "data": "Connexion automatique",
+        "steps": "Se connecter, Sign Out, rouvrir la page puis se reconnecter.",
+        "expected": "Formulaire exigé après Sign Out puis Navigator et zone applicative visibles.",
+        "legacy": "TC029"
+    },
+    {
+        "id": "TC007",
+        "module": "Address Book",
+        "app": "P01012 Work With Addresses",
+        "title": "Display the address book and filter by number",
+        "data": "Numéro lu dans la grille",
+        "steps": "Find, puis filtrer Address Number sur la première ligne.",
+        "expected": "Address Number et Alpha Name renseignés, une seule ligne après filtre.",
+        "legacy": "TC009"
+    },
+    {
+        "id": "TC008",
+        "module": "Address Book",
+        "app": "P01012 Work With Addresses",
+        "title": "Search for a unique name with no result",
+        "data": "Alpha Name QA_AUTO_<horodatage>",
+        "steps": "Filtrer Alpha Name puis Find.",
+        "expected": "Grille vide et message « No records found. ».",
+        "legacy": "TC017"
+    },
+    {
+        "id": "TC009",
+        "module": "Address Book",
+        "app": "P01012 Work With Addresses",
+        "title": "Load the next page of addresses",
+        "data": "Sans filtre",
+        "steps": "Find puis Next.",
+        "expected": "Lignes ajoutées sous les lignes initiales, première ligne inchangée.",
+        "legacy": "TC018"
+    },
+    {
+        "id": "TC010",
+        "module": "Address Book",
+        "app": "P01012 Work With Addresses",
+        "title": "Display address details",
+        "data": "Display Address coché",
+        "steps": "Cocher Display Address puis Find.",
+        "expected": "Colonnes Address Line 1 et City présentes.",
+        "legacy": "TC027"
+    },
+    {
+        "id": "TC011",
+        "module": "Address Book",
+        "app": "P01012 Work With Addresses",
+        "title": "Filter the address book by search type",
+        "data": "Search Type V",
+        "steps": "Saisir V dans Search Type puis Find.",
+        "expected": "Toutes les lignes chargées ont Sch Typ = V.",
+        "legacy": ""
+    },
+    {
+        "id": "TC012",
+        "module": "Address Book",
+        "app": "P01012 Address Book Revision",
+        "title": "Create and update a QA address",
+        "data": "Adresse QA_AUTO_AB_<horodatage>, type V, BU 1, Cat. 05 = 741",
+        "steps": "Ajouter l’adresse, relever le numéro attribué, la retrouver, renommer en _UPD, vérifier, puis la supprimer.",
+        "expected": "Numéro attribué ; nouveau nom visible dans Work With Addresses ; adresse supprimée (aucun enregistrement).",
+        "legacy": "TC020"
+    },
+    {
+        "id": "TC013",
+        "module": "Clients",
+        "app": "P03013 Work With Customer Master",
+        "title": "Display the customer master and filter by number",
+        "data": "Numéro lu dans la grille",
+        "steps": "Find, puis filtrer Address Number.",
+        "expected": "Address Number et Alpha Name renseignés, une seule ligne par société après filtre.",
+        "legacy": "TC010"
+    },
+    {
+        "id": "TC014",
+        "module": "Clients",
+        "app": "P03013 Work With Customer Master",
+        "title": "Filter customers by alpha name",
+        "data": "Alpha Name lu dans la grille",
+        "steps": "Filtrer Alpha Name avec le joker *nom* sur le nom de la première ligne.",
+        "expected": "Toutes les lignes contiennent ce nom.",
+        "legacy": ""
+    },
+    {
+        "id": "TC015",
+        "module": "Clients",
+        "app": "P03013 Work With Customer Master",
+        "title": "Search for an unknown customer number",
+        "data": "Address Number 99999999",
+        "steps": "Filtrer Address Number puis Find.",
+        "expected": "Grille vide et « No records found. ».",
+        "legacy": ""
+    },
+    {
+        "id": "TC016",
+        "module": "Clients",
+        "app": "P03013 Customer Master Revision",
+        "title": "Open the customer master revision without saving",
+        "data": "Première ligne de la grille",
+        "steps": "Sélectionner la ligne, Select, puis Cancel.",
+        "expected": "Customer Master Revision affiche le même numéro en lecture seule. Retour sans enregistrement.",
+        "legacy": ""
+    },
+    {
+        "id": "TC017",
+        "module": "Clients",
+        "app": "P01012, P03013 Customer Master Revision",
+        "title": "Create and update a QA customer",
+        "data": "Adresse QA_AUTO_CU_<horodatage>, type C",
+        "steps": "Créer l’adresse (chaînage vers le client), cocher Hold Invoices, rouvrir et vérifier, puis supprimer client et adresse.",
+        "expected": "Client créé avec le numéro de l’adresse ; Hold Invoices cochée à la réouverture ; données supprimées.",
+        "legacy": "TC021"
+    },
+    {
+        "id": "TC018",
+        "module": "Fournisseurs",
+        "app": "P04012 Work With Supplier Master",
+        "title": "Display the supplier master and filter by number",
+        "data": "Numéro lu dans la grille",
+        "steps": "Find, puis filtrer Address Number.",
+        "expected": "Address Number et Alpha Name renseignés, une seule ligne après filtre.",
+        "legacy": "TC011"
+    },
+    {
+        "id": "TC019",
+        "module": "Fournisseurs",
+        "app": "P04012 Work With Supplier Master",
+        "title": "Filter suppliers by alpha name",
+        "data": "Alpha Name lu dans la grille",
+        "steps": "Filtrer Alpha Name avec le joker *nom* sur le nom de la première ligne.",
+        "expected": "Toutes les lignes contiennent ce nom. Sch Typ = V.",
+        "legacy": ""
+    },
+    {
+        "id": "TC020",
+        "module": "Fournisseurs",
+        "app": "P04012 Supplier Master Revision",
+        "title": "Open the supplier master revision without saving",
+        "data": "Première ligne de la grille",
+        "steps": "Sélectionner la ligne, Select, puis Cancel.",
+        "expected": "Supplier Master Revision affiche le même numéro en lecture seule. Retour sans enregistrement.",
+        "legacy": ""
+    },
+    {
+        "id": "TC021",
+        "module": "Fournisseurs",
+        "app": "P01012, P04012 Supplier Master Revision",
+        "title": "Create and update a QA supplier",
+        "data": "Adresse QA_AUTO_SU_<horodatage>, type V",
+        "steps": "Créer l’adresse puis le fournisseur, mettre Hold Payment = Y, rouvrir et vérifier, puis supprimer fournisseur et adresse.",
+        "expected": "Fournisseur créé sur l’adresse ; Hold Payment = Y à la réouverture ; données supprimées.",
+        "legacy": "TC022"
+    },
+    {
+        "id": "TC022",
+        "module": "Fournisseurs",
+        "app": "P01012, P4310 Order Header",
+        "title": "Reject an unknown supplier on a purchase order",
+        "data": "Fournisseur 99999998 (absent du carnet d’adresses)",
+        "steps": "Vérifier que le numéro n’existe pas, le saisir sur une nouvelle commande, valider, puis annuler.",
+        "expected": "« Invalid Long Address Number » ; OK refusé ; aucune commande enregistrée.",
+        "legacy": "P2P-05"
+    },
+    {
+        "id": "TC023",
+        "module": "Articles et stocks",
+        "app": "P4101 Work With Item Master Browse",
+        "title": "Display the item master",
+        "data": "Sans filtre",
+        "steps": "Find.",
+        "expected": "Item Number et Description renseignés.",
+        "legacy": "TC012"
+    },
+    {
+        "id": "TC024",
+        "module": "Articles et stocks",
+        "app": "P4101 Work With Item Master Browse",
+        "title": "Find an item by number",
+        "data": "Item Number lu dans la grille",
+        "steps": "Filtrer Item Number puis Find.",
+        "expected": "Toutes les lignes portent ce numéro.",
+        "legacy": ""
+    },
+    {
+        "id": "TC025",
+        "module": "Articles et stocks",
+        "app": "P4101 Work With Item Master Browse",
+        "title": "Search for an unknown item number",
+        "data": "Item Number QA_AUTO_<horodatage>",
+        "steps": "Filtrer Item Number puis Find.",
+        "expected": "Grille vide et « No records found. ».",
+        "legacy": ""
+    },
+    {
+        "id": "TC026",
+        "module": "Articles et stocks",
+        "app": "P41202 Work With Item Availability",
+        "title": "Check item availability by location",
+        "data": "Article lu dans P4101",
+        "steps": "Saisir l’article dans P41202 puis Find.",
+        "expected": "Location et Branch/Plant renseignés, On Hand et Available numériques.",
+        "legacy": "TC025"
+    },
+    {
+        "id": "TC027",
+        "module": "Articles et stocks",
+        "app": "P41202 Work With Item Availability",
+        "title": "Reject an availability search without item number",
+        "data": "Item Number vide",
+        "steps": "Vider Item Number puis Find.",
+        "expected": "1 erreur, Blanks Invalid, curseur sur Item Number, grille vide.",
+        "legacy": "TC030"
+    },
+    {
+        "id": "TC028",
+        "module": "Articles et stocks",
+        "app": "P41202 Work With Item Availability",
+        "title": "Reject an unknown item in availability",
+        "data": "Item Number QA_AUTO_999",
+        "steps": "Saisir l’article puis Find.",
+        "expected": "1 erreur, Item Number Invalid, grille vide.",
+        "legacy": ""
+    },
+    {
+        "id": "TC029",
+        "module": "Articles et stocks",
+        "app": "P4101 Work With Item Master Browse",
+        "title": "Filter items by stocking type",
+        "data": "Stocking Type S",
+        "steps": "Filtrer Stocking Type puis Find.",
+        "expected": "Toutes les lignes chargées ont Stocking Type = S.",
+        "legacy": ""
+    },
+    {
+        "id": "TC030",
+        "module": "Achats",
+        "app": "P4310 Work With Order Headers",
+        "title": "Open the purchase order inquiry with Fast Path",
+        "data": "Fast Path P4310",
+        "steps": "Saisir P4310 dans Fast Path.",
+        "expected": "Formulaire W4310I « Work With Order Headers » et bouton Find visibles.",
+        "legacy": "TC007"
+    },
+    {
+        "id": "TC031",
+        "module": "Achats",
+        "app": "P4310 Work With Order Headers",
+        "title": "Display purchase order headers",
+        "data": "Sans filtre",
+        "steps": "Find.",
+        "expected": "Order Number et Supplier Number renseignés.",
+        "legacy": "TC013"
+    },
+    {
+        "id": "TC032",
+        "module": "Achats",
+        "app": "P4310 Order Header",
+        "title": "Compare the order list with the order header form",
+        "data": "Première commande",
+        "steps": "Sélectionner la première commande, Select, puis Cancel.",
+        "expected": "Order Header affiche le même numéro de commande en lecture seule et le même fournisseur.",
+        "legacy": "TC026"
+    },
+    {
+        "id": "TC033",
+        "module": "Achats",
+        "app": "P4310 Work With Order Headers",
+        "title": "Filter purchase orders by supplier",
+        "data": "Supplier lu dans la grille",
+        "steps": "Saisir Supplier dans l’en-tête puis Find.",
+        "expected": "Toutes les lignes portent ce Supplier Number.",
+        "legacy": ""
+    },
+    {
+        "id": "TC034",
+        "module": "Achats",
+        "app": "P4310 Work With Order Headers",
+        "title": "Search for an unknown purchase order",
+        "data": "Order Number 99999999",
+        "steps": "Saisir Order Number puis Find.",
+        "expected": "Grille vide et « No records found. ».",
+        "legacy": ""
+    },
+    {
+        "id": "TC035",
+        "module": "Achats",
+        "app": "P4312 Work With Purchase Orders to Receive",
+        "title": "Check the receipt search fields",
+        "data": "Aucune",
+        "steps": "Ouvrir P4312.",
+        "expected": "Champs Order Number et Item Number modifiables.",
+        "legacy": "TC019"
+    },
+    {
+        "id": "TC036",
+        "module": "Achats",
+        "app": "P4310, P4312, P43250, P4314, P0411",
+        "title": "Procure-to-Pay: purchase order to voucher",
+        "data": "Dépôt M30, fournisseur 4343, article 230, facture QA_AUTO_INV_<horodatage>",
+        "steps": "Créer la commande (P2P-01), réceptionner et passer TRAN → STK (P2P-02), rapprocher la facture (P2P-03), retrouver le voucher dans P0411 (P2P-04).",
+        "expected": "Numéros de commande, de réception et de voucher attribués ; voucher PV du fournisseur pour le montant reçu.",
+        "legacy": "TC002"
+    },
+    {
+        "id": "TC037",
+        "module": "Achats",
+        "app": "P4310, P4312 Purchase Order Receipts",
+        "title": "Check over-receipt tolerance",
+        "data": "Commande QA_AUTO_PO de 1 unité de l’article 210 (tolérance de réception)",
+        "steps": "Créer la commande, réceptionner 5 unités avec montant recalculé, valider, puis annuler.",
+        "expected": "« Value Exceeds Tolerance » ; réception refusée ; commande toujours à réceptionner.",
+        "legacy": "P2P-06"
+    },
+    {
+        "id": "TC038",
+        "module": "Ventes",
+        "app": "P4210 Customer Service Inquiry",
+        "title": "Display sales order lines and statuses",
+        "data": "Sans filtre",
+        "steps": "Find.",
+        "expected": "Order Number, Last Status, Next Status et Line Number renseignés.",
+        "legacy": "TC014"
+    },
+    {
+        "id": "TC039",
+        "module": "Ventes",
+        "app": "P4210 Customer Service Inquiry",
+        "title": "Filter sales lines by order number",
+        "data": "Order Number lu dans la grille",
+        "steps": "Saisir Order Number dans l’en-tête puis Find.",
+        "expected": "Toutes les lignes portent ce numéro.",
+        "legacy": ""
+    },
+    {
+        "id": "TC040",
+        "module": "Ventes",
+        "app": "P4210 Customer Service Inquiry",
+        "title": "Check sales order status codes",
+        "data": "Order Type SO",
+        "steps": "Find.",
+        "expected": "Or Ty = SO, Last Status sur trois chiffres, Next Status sur trois chiffres ou vide seulement si Last Status = 999.",
+        "legacy": ""
+    },
+    {
+        "id": "TC041",
+        "module": "Ventes",
+        "app": "P4210 Customer Service Inquiry",
+        "title": "Search for an unknown sales order",
+        "data": "Order Number 99999999",
+        "steps": "Saisir Order Number puis Find.",
+        "expected": "Grille vide et « No records found. ».",
+        "legacy": ""
+    },
+    {
+        "id": "TC042",
+        "module": "Ventes",
+        "app": "P4210 Sales Order Entry",
+        "title": "Create a test sales order",
+        "data": "Client 1001, article 1001, dépôt M30, Customer PO QA_AUTO_SO_<horodatage>",
+        "steps": "Saisir l’en-tête, une ligne, placer la commande, puis la retrouver par Customer PO.",
+        "expected": "Numéro de commande attribué ; commande unique du client 1001 avec un statut sur 3 chiffres.",
+        "legacy": "TC023"
+    },
+    {
+        "id": "TC043",
+        "module": "Comptabilité",
+        "app": "P0411 Supplier Ledger Inquiry",
+        "title": "Display the supplier ledger",
+        "data": "Sans filtre",
+        "steps": "Find.",
+        "expected": "Document Number, Gross Amount, Open Amount et Pay Stat renseignés.",
+        "legacy": "TC015"
+    },
+    {
+        "id": "TC044",
+        "module": "Comptabilité",
+        "app": "P0411 Supplier Ledger Inquiry",
+        "title": "Check open and gross amounts on vouchers",
+        "data": "Lignes chargées",
+        "steps": "Find.",
+        "expected": "|Open Amount| ≤ |Gross Amount| et Pay Stat P sans montant ouvert.",
+        "legacy": ""
+    },
+    {
+        "id": "TC045",
+        "module": "Comptabilité",
+        "app": "P0411 Supplier Ledger Inquiry",
+        "title": "Filter the supplier ledger by supplier",
+        "data": "Supplier Number lu dans la grille",
+        "steps": "Saisir Supplier Number dans l’en-tête puis Find.",
+        "expected": "Toutes les lignes portent ce fournisseur.",
+        "legacy": ""
+    },
+    {
+        "id": "TC046",
+        "module": "Comptabilité",
+        "app": "P03B2002 Customer Ledger Inquiry",
+        "title": "Display the customer ledger",
+        "data": "Sans filtre",
+        "steps": "Find.",
+        "expected": "Document Number, Gross Amount et Open Amount renseignés.",
+        "legacy": "TC016"
+    },
+    {
+        "id": "TC047",
+        "module": "Comptabilité",
+        "app": "P03B2002 Customer Ledger Inquiry",
+        "title": "Check open and gross amounts on invoices",
+        "data": "Lignes chargées",
+        "steps": "Find.",
+        "expected": "|Open Amount| ≤ |Gross Amount| sur chaque ligne chargée.",
+        "legacy": ""
+    },
+    {
+        "id": "TC048",
+        "module": "Comptabilité",
+        "app": "P03B2002 Customer Ledger Inquiry",
+        "title": "Filter the customer ledger by customer",
+        "data": "Customer Number lu dans la grille",
+        "steps": "Saisir le client dans l’en-tête puis Find.",
+        "expected": "Toutes les lignes portent ce client.",
+        "legacy": ""
+    },
+    {
+        "id": "TC049",
+        "module": "Comptabilité",
+        "app": "P0411 Supplier Ledger Inquiry",
+        "title": "Search for an unknown voucher number",
+        "data": "Document Number 99999999",
+        "steps": "Filtrer Document Number puis Find.",
+        "expected": "Aucune donnée : « No records found. » ou une seule ligne vide (comportement observé de P0411).",
+        "legacy": ""
+    },
+    {
+        "id": "TC050",
+        "module": "Comptabilité",
+        "app": "P03B2002 Standard Invoice Entry",
+        "title": "Create a test invoice",
+        "data": "Client 1001, société 00200, 100.00, compte 27.5010, remarque QA_AUTO_AR_<horodatage>",
+        "steps": "Saisir la facture et sa ventilation G/L, puis la retrouver dans le grand livre clients par remarque.",
+        "expected": "Facture RI unique de 100.00 pour le client 1001.",
+        "legacy": "TC024"
+    },
+    {
+        "id": "TC051",
+        "module": "Contrôles",
+        "app": "Session",
+        "title": "Sign in with an isolated browser",
+        "data": "Processus enfant",
+        "steps": "Exécuter TC030 dans un processus et un navigateur indépendants.",
+        "expected": "Connexion automatique, TC030 réussi avec rapport, capture et vidéo.",
+        "legacy": ""
+    },
+    {
+        "id": "TC052",
+        "module": "Contrôles",
+        "app": "Session",
+        "title": "Reuse the live session across tests",
+        "data": "Processus enfant",
+        "steps": "Exécuter TC030 et TC031 dans le même worker.",
+        "expected": "Une seule connexion EnterpriseOne pour les deux tests.",
+        "legacy": ""
+    },
+    {
+        "id": "TC053",
+        "module": "Contrôles",
+        "app": "Navigator",
+        "title": "Return to an application from the Open Applications menu",
+        "data": "P01012 puis P4310",
+        "steps": "Ouvrir deux applications puis revenir à P01012 par Open Applications.",
+        "expected": "Le formulaire Work With Addresses redevient actif.",
+        "legacy": ""
+    },
+    {
+        "id": "TC054",
+        "module": "Contrôles",
+        "app": "P01012",
+        "title": "Isolate filters between tests",
+        "data": "Alpha Name QA_AUTO_",
+        "steps": "Filtrer, fermer le formulaire puis rouvrir P01012.",
+        "expected": "Le filtre QA_AUTO_ est vide à la réouverture et la grille se remplit.",
+        "legacy": ""
+    },
+    {
+        "id": "TC055",
+        "module": "Contrôles",
+        "app": "Preuves",
+        "title": "Recover after an intentional failure",
+        "data": "PROBE055",
+        "steps": "Exécuter PROBE055 puis TC030 et TC031.",
+        "expected": "Échec attendu de PROBE055 avec preuves, puis reprise réussie.",
+        "legacy": ""
+    },
+    {
+        "id": "TC056",
+        "module": "Contrôles",
+        "app": "Rapports",
+        "title": "Verify individual test reports",
+        "data": "TC007 à TC010",
+        "steps": "Exécuter quatre scénarios.",
+        "expected": "Un rapport, une capture et une vidéo valides par scénario.",
+        "legacy": ""
+    },
+    {
+        "id": "TC057",
+        "module": "Contrôles",
+        "app": "Rapports",
+        "title": "Open screenshot and video links",
+        "data": "TC030",
+        "steps": "Ouvrir les liens du rapport.",
+        "expected": "La capture et la vidéo se chargent.",
+        "legacy": ""
+    },
+    {
+        "id": "TC058",
+        "module": "Contrôles",
+        "app": "Rapports",
+        "title": "Review the video for exposed credentials",
+        "data": "TC030",
+        "steps": "Visionner la vidéo et donner un verdict (JDE_REVIEW=1).",
+        "expected": "Aucun identifiant ni mot de passe visible. Ignoré sans revue humaine.",
+        "legacy": ""
+    },
+    {
+        "id": "TC059",
+        "module": "Contrôles",
+        "app": "Rapports",
+        "title": "Preserve evidence across test runs",
+        "data": "TC030 deux fois",
+        "steps": "Comparer les empreintes SHA-256.",
+        "expected": "Fichiers distincts, preuves initiales intactes.",
+        "legacy": ""
+    },
+    {
+        "id": "TC060",
+        "module": "Contrôles",
+        "app": "Rapports",
+        "title": "Verify the results folder structure",
+        "data": "Test_Results",
+        "steps": "Inspecter les dossiers.",
+        "expected": "Playwright, Reports, Screenshots, Traces et Videos uniquement, extensions conformes.",
+        "legacy": ""
+    },
+    {
+        "id": "TC061",
+        "module": "Authentification",
+        "app": "EnterpriseOne",
+        "title": "Login",
+        "data": "Connexion automatique",
+        "steps": "Se connecter dans un contexte vierge.",
+        "expected": "Navigator visible, zone applicative chargée.",
+        "legacy": "TC001"
+    },
+    {
+        "id": "TC062",
+        "module": "Authentification",
+        "app": "EnterpriseOne",
+        "title": "Logout",
+        "data": "Connexion automatique",
+        "steps": "Se connecter puis Sign Out.",
+        "expected": "Retour au formulaire de connexion, Navigator masqué.",
+        "legacy": "TC008"
+    }
+]

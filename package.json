@@ -1,0 +1,47 @@
+{
+  "name": "jde",
+  "version": "2.0.0",
+  "description": "Régression JD Edwards EnterpriseOne avec Playwright",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "check": "tsc --noEmit && node --check tools/cas.cjs && node --check tools/report.cjs && node tools/check-cases.cjs",
+    "report": "node tools/report.cjs",
+    "cas": "node tools/cas.cjs",
+    "liste": "playwright test --list",
+    "config": "node tools/config.cjs",
+    "login": "playwright test --grep TC061 --headed",
+    "logout": "playwright test --grep TC062 --headed",
+    "auth": "playwright test tests/auth.spec.ts tests/signIn.spec.ts --headed",
+    "business": "playwright test --grep \"^((?!TC06[12]).)*$\"",
+    "signIn": "playwright test tests/signIn.spec.ts --headed",
+    "addressBook": "playwright test tests/addressBook.spec.ts --headed",
+    "customers": "playwright test tests/customers.spec.ts --headed",
+    "suppliers": "playwright test tests/suppliers.spec.ts --headed",
+    "items": "playwright test tests/items.spec.ts --headed",
+    "purchaseOrders": "playwright test tests/purchaseOrders.spec.ts --headed",
+    "salesOrders": "playwright test tests/salesOrders.spec.ts --headed",
+    "accounting": "playwright test tests/accounting.spec.ts --headed",
+    "retest": "playwright test --last-failed",
+    "controles": "playwright test -c controles/config.ts",
+    "liste:controles": "playwright test -c controles/config.ts --list",
+    "check:reports": "node tools/report.cjs --check",
+    "check:public": "node tools/public.cjs",
+    "report:playwright": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}
