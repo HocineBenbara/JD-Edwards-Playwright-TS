@@ -1,7 +1,9 @@
 node_modules/
 playwright-report/
 test-results/
-Test_Results/
+# Keep local runs private. Only the published demo snapshot is tracked.
+/Test_Results/*
+!/Test_Results/Published/
 .env*
 .auth/
 
@@ -14,10 +16,12 @@ playwright/.cache/
 session.json
 storageState.json
 
-# Raw evidence must never be committed
+# Only allow demo recordings and sanitized traces in the published snapshot.
 *.webm
 *.har
 *.zip
+!/Test_Results/Published/**/*.webm
+!/Test_Results/Published/**/*.zip
 *.pem
 *.key
 *.cookies
