@@ -4,6 +4,16 @@
 
 **62 cas de test / test cases** · **10 applications EnterpriseOne / EnterpriseOne applications** · **Windows & Chromium**
 
+## Démonstrations vidéo / Test recordings
+
+**61 PASS · 0 FAIL · 1 SKIP** — Dernier résultat par cas, toutes exécutions confondues / Latest result per case across runs.
+
+- [TC036 · De la commande à la facture / Purchase order to voucher · 41 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC036_Procure_to_Pay_purchase_order_to_voucher_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+- [TC033 · Filtrage par fournisseur / Supplier filter · 8 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC033_Filter_purchase_orders_by_supplier_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+- [TC037 · Rejet d’une réception excessive / Over-receipt rejection · 48 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC037_Check_over_receipt_tolerance_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+
+[Les 458 vidéos / All recordings](Test_Results/Published/README.md) · [Résultats / Results](docs/results.md) · [Captures / Screenshots](Test_Results/Published/Screenshots/)
+
 ## Français
 
 Ce projet teste l’interface web de l’ERP Oracle JD Edwards EnterpriseOne sur la démonstration anglaise de Steltix. Il couvre la connexion, le carnet d’adresses, les clients, les fournisseurs, les articles et les stocks, les achats, les ventes et la comptabilité fournisseurs et clients. Il vérifie aussi l’isolation des scénarios et la conservation des preuves après un échec. L’architecture, les conventions et les rapports reprennent ceux du projet SAP S/4HANA Playwright TS.
@@ -44,7 +54,7 @@ npm run cas -- TC030
 Les tests de consultation partagent une session EnterpriseOne en mémoire par worker. Aucun état de session n’est écrit sur disque. Chaque scénario ferme ses formulaires avec **Cancel** ou **Close** après la capture des preuves, y compris après un échec. Les tests de connexion (TC001–TC006, TC061, TC062) utilisent un contexte vierge.
 
 - **TC061** ouvre un contexte vierge et vérifie Navigator et la zone applicative. **TC062** se connecte, sélectionne *Sign Out* et vérifie le retour au formulaire.
-- Garde `.env` privé : `JDE_URL` peut contenir un jeton de campagne. Les vidéos démarrent sur la page de connexion ou après authentification. Avec la connexion automatique, aucun identifiant n’est saisi. Les captures et vidéos ne sont ni masquées ni floutées et peuvent contenir des données de la démo. Vérifie les preuves avant tout partage et garde `Test_Results/` hors du dépôt public.
+- Garde `.env` privé : `JDE_URL` peut contenir un jeton de campagne. Les vidéos démarrent sur la page de connexion ou après authentification. Avec la connexion automatique, aucun identifiant n’est saisi. Les captures et vidéos ne sont ni masquées ni floutées et peuvent contenir des données de la démo. Vérifie les preuves avant tout partage et conserve les originaux en local. Seule la copie de démonstration dans `Test_Results/Published/` est publiée.
 
 ### Lire les résultats
 
@@ -94,7 +104,7 @@ npm run cas -- TC030
 Inquiry tests share one in-memory EnterpriseOne session per worker. No session state is written to disk. Each scenario closes its forms with **Cancel** or **Close** after collecting evidence, including after a failure. Sign-in tests (TC001–TC006, TC061, TC062) use a clean context.
 
 - **TC061** opens a clean context and checks Navigator and the application frame. **TC062** signs in, selects *Sign Out* and checks the sign-in form is back.
-- Keep `.env` private: `JDE_URL` may hold a campaign token. Videos start on the sign-in page or after authentication. With Automatic Logon no credentials are typed. Screenshots and videos are neither masked nor blurred and may contain demo data. Review evidence before sharing and keep `Test_Results/` out of the public repository.
+- Keep `.env` private: `JDE_URL` may hold a campaign token. Videos start on the sign-in page or after authentication. With Automatic Logon no credentials are typed. Screenshots and videos are neither masked nor blurred and may contain demo data. Review evidence before sharing and keep originals local. Only the demo snapshot in `Test_Results/Published/` is published.
 
 ### Reading the results
 
