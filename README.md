@@ -1,20 +1,28 @@
-﻿# JD Edwards EnterpriseOne · Playwright & TypeScript
+# Oracle JD Edwards EnterpriseOne · Playwright & TypeScript
 
-[Français](#français) · [English](#english) · [Commandes / Commands](#commands) · [Résultats / Results](#results)
+**Français** · [English](README.en.md)
 
-**62 cas de test / test cases** · **10 applications EnterpriseOne / EnterpriseOne applications** · **Windows & Chromium**
+[**Rapport interactif**](https://hocine.ca/JD-Edwards-Playwright-TS/) · [Présentation du projet](https://hocine.ca/projects/jd-edwards.html) · [Plan de tests](docs/plan-de-test.md)
 
-## Démonstrations vidéo / Test recordings
+J’ai automatisé des parcours dans **10 applications EnterpriseOne** avec Playwright, TypeScript et Chromium. Dans [TC036](tests/purchaseOrders.spec.ts), je suis une commande depuis sa création jusqu’à la vérification de la pièce fournisseur dans le grand livre. TC037 vérifie le rejet d’une réception qui dépasse la tolérance autorisée.
 
-**61 PASS · 0 FAIL · 1 SKIP** — Dernier résultat par cas, toutes exécutions confondues / Latest result per case across runs.
+## Résultats du 18 décembre 2026
 
-- [TC036 · De la commande à la facture / Purchase order to voucher · 41 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC036_Procure_to_Pay_purchase_order_to_voucher_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
-- [TC033 · Filtrage par fournisseur / Supplier filter · 8 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC033_Filter_purchase_orders_by_supplier_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
-- [TC037 · Rejet d’une réception excessive / Over-receipt rejection · 48 s](https://raw.githubusercontent.com/HocineBenbara/JD-Edwards-Playwright-TS/main/Test_Results/Published/Videos/TC037_Check_over_receipt_tolerance_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+**62 cas · 61 réussis · 0 échec · 1 ignoré · 0 bloqué**
 
-[Les 458 vidéos / All recordings](Test_Results/Published/README.md) · [Résultats / Results](docs/results.md) · [Captures / Screenshots](Test_Results/Published/Screenshots/)
+Le rapport regroupe le dernier résultat de chaque cas sur plusieurs exécutions. Les 52 tests de la suite principale et 9 des 10 contrôles techniques ont réussi. TC058 reste en attente d’une revue humaine pour vérifier si des identifiants apparaissent dans la vidéo.
 
-## Français
+## Démonstrations vidéo
+
+Le rapport contient **54 vidéos et 54 captures**. Ouvrez un numéro de cas pour comparer le résultat attendu à celui observé.
+
+- [TC036 · De la commande à la pièce fournisseur](https://hocine.ca/JD-Edwards-Playwright-TS/Videos/TC036_Procure_to_Pay_purchase_order_to_voucher_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+- [TC033 · Filtrer les commandes par fournisseur](https://hocine.ca/JD-Edwards-Playwright-TS/Videos/TC033_Filter_purchase_orders_by_supplier_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+- [TC037 · Rejeter une réception excessive](https://hocine.ca/JD-Edwards-Playwright-TS/Videos/TC037_Check_over_receipt_tolerance_2026-12-18_22-46-10-921_d90e5243-419e-477f-891f-f7afa7dc7c7b.webm)
+
+[Historique des 458 vidéos](Test_Results/Published/README.md) · [Résultats par module](#results)
+
+## Guide du projet
 
 Ce projet teste l’interface web de l’ERP Oracle JD Edwards EnterpriseOne sur la démonstration anglaise de Steltix. Il couvre la connexion, le carnet d’adresses, les clients, les fournisseurs, les articles et les stocks, les achats, les ventes et la comptabilité fournisseurs et clients. Il vérifie aussi l’isolation des scénarios et la conservation des preuves après un échec. L’architecture, les conventions et les rapports reprennent ceux du projet SAP S/4HANA Playwright TS.
 
@@ -64,54 +72,6 @@ Les grilles sont contrôlées sur les lignes chargées. Les données partagées 
 
 [Consulter les commandes](#commands) · [Voir les résultats](#results)
 
-## English
-
-This project tests the web interface of the Oracle JD Edwards EnterpriseOne ERP on the English Steltix demo. It covers sign-in, Address Book, customers, suppliers, items and inventory, purchasing, sales, and payables and receivables. It also checks test isolation and evidence retention after failures. Architecture, conventions and reporting follow the SAP S/4HANA Playwright TS project.
-
-The main suite contains **50 business scenarios and 2 authentication tests**. Ten framework checks run separately. Eight write scenarios create fictitious `QA_AUTO_` data: they run with `JDE_ALLOW_MUTATIONS=true` and are declared **BLOCKED** otherwise. TC058 requires human review.
-
-### JD Edwards in brief
-
-EnterpriseOne renders each application in an `#e1menuAppIframe` frame. Applications open through **Fast Path** (P01012, P4310…). “Work With …” search forms combine header filters, a QBE (query by example) row above the grid and the **Find** button. Tests locate columns by their English title and read whatever data the demo holds at run time.
-
-### Getting started on Windows
-
-Use Node.js 24 LTS and open PowerShell in the project root. Use an authorized demo environment and the English interface. Inquiry scenarios never save anything. The eight write scenarios run only when `JDE_ALLOW_MUTATIONS=true`.
-
-1. Install dependencies and Chromium, then validate the code and all 62 case IDs offline.
-
-```powershell
-npm ci
-npx playwright install chromium
-npm run check
-```
-
-2. Create the local configuration only if it is missing.
-
-```powershell
-if (-not (Test-Path .env)) { Copy-Item exemple.env .env }
-```
-
-3. Set `JDE_URL` in `.env` and, if needed, `JDE_ENTRY_URL` (direct sign-in page). For Steltix Automatic Logon keep `JDE_AUTO_LANGUAGE=English`: no credentials are typed. Otherwise set `JDE_USER` and `JDE_PASSWORD`. `npm run config` checks these prerequisites.
-4. Run a first test to check that P4310 opens through Fast Path.
-
-```powershell
-npm run cas -- TC030
-```
-
-### Sessions and privacy
-
-Inquiry tests share one in-memory EnterpriseOne session per worker. No session state is written to disk. Each scenario closes its forms with **Cancel** or **Close** after collecting evidence, including after a failure. Sign-in tests (TC001–TC006, TC061, TC062) use a clean context.
-
-- **TC061** opens a clean context and checks Navigator and the application frame. **TC062** signs in, selects *Sign Out* and checks the sign-in form is back.
-- Keep `.env` private: `JDE_URL` may hold a campaign token. Videos start on the sign-in page or after authentication. With Automatic Logon no credentials are typed. Screenshots and videos are neither masked nor blurred and may contain demo data. Review evidence before sharing and keep originals local. Only the demo snapshot in `Test_Results/Published/` is published.
-
-### Reading the results
-
-The local dashboard at `Test_Results/index.html` shows the latest result for each case across runs, with statistic cards, results by module, filters, expected and observed results, failure causes and evidence links. Auxiliary control runs and the deliberate `PROBE055` failure are excluded from the main totals. Pass rate is PASS / (PASS + FAIL); BLOCKED and skipped cases are excluded.
-
-Grid assertions cover loaded rows. Shared demo data may change. Reproduce discrepancies manually before reporting a JD Edwards defect.
-
 <a name="commands"></a>
 
 ## Commandes / Commands
@@ -148,7 +108,7 @@ Grid assertions cover loaded rows. Shared demo data may change. Reproduce discre
 | TC051–TC060 | Contrôles techniques / Framework checks | [Contrôles / Checks](controles/) | `npm run controles` |
 | TC061–TC062 | Connexion et déconnexion / Sign-in and sign-out | [Authentication](tests/auth.spec.ts) | `npm run auth` |
 
-**Windows** — `demarrer.cmd` vérifie l’installation, puis lance un cas (1 à 62) ou, avec Entrée, toute la campagne et le tableau de bord. `controles/Lancer.cmd` ouvre le menu des contrôles. `Rapport.cmd` régénère et ouvre le tableau de bord.  
+**Windows** — `demarrer.cmd` vérifie l’installation, puis lance un cas (1 à 62) ou, avec Entrée, toute la campagne et le tableau de bord. `controles/Lancer.cmd` ouvre le menu des contrôles. `Rapport.cmd` régénère et ouvre le tableau de bord.
 **Windows** — `demarrer.cmd` checks the installation, then runs one case (1 to 62) or, on Enter, the whole campaign and the dashboard. Use `controles/Lancer.cmd` for the checks menu and `Rapport.cmd` to rebuild and open the dashboard.
 
 ### Scénarios d’écriture / Write scenarios
@@ -164,44 +124,42 @@ Grid assertions cover loaded rows. Shared demo data may change. Reproduce discre
 | TC042 | Commande de vente / Sales order (P4210) | Conservée / Kept |
 | TC050 | Facture client de 100.00 / Customer invoice (P03B2002) | Conservée / Kept |
 
-Ces cas utilisent uniquement des données fictives préfixées `QA_AUTO_` et les références de la démo listées dans `exemple.env` (dépôt M30, fournisseur 4343, client 1001…). Les documents comptables et logistiques ne sont pas supprimés : JD Edwards les conserve pour l’audit. Aucun paiement n’est effectué.  
+Ces cas utilisent uniquement des données fictives préfixées `QA_AUTO_` et les références de la démo listées dans `exemple.env` (dépôt M30, fournisseur 4343, client 1001…). Les documents comptables et logistiques ne sont pas supprimés : JD Edwards les conserve pour l’audit. Aucun paiement n’est effectué.
 These cases use only fictitious `QA_AUTO_` data and the demo references listed in `exemple.env` (branch M30, supplier 4343, customer 1001…). Accounting and logistics documents are not deleted: JD Edwards keeps them for audit. No payment is made.
 
 <a name="results"></a>
 
 ## Résultats / Results
 
-Dernière campagne complète du 17 décembre 2026 (52 tests principaux puis 10 contrôles), exécutée sur la démo Steltix avec le code livré. Chiffres générés par `npm run report` dans [docs/results.md](docs/results.md).  
-Last full campaign on December 17, 2026 (52 main tests, then 10 checks) on the Steltix demo with the delivered code. Figures generated by `npm run report` in [docs/results.md](docs/results.md).
-
 | Indicateur / Indicator | Résultat réel / Actual |
 |---|---:|
 | Cas de test prévus / Planned cases | 62 |
-| Cas exécutés (PASS + FAIL) / Executed | 53 |
-| PASS | 53 |
+| Cas exécutés (PASS + FAIL) / Executed | 61 |
+| PASS | 61 |
 | FAIL | 0 |
 | SKIP | 1 |
-| BLOCKED | 8 |
+| BLOCKED | 0 |
 | Non exécutés / Not run | 0 |
 | Taux de réussite / Pass rate | 100.0 % |
-| Durée cumulée / Total duration | 11 min 23 s |
-| Dernière exécution / Last run | 2026-12-17 23 h 25 min 38 s |
+| Durée cumulée / Total duration | 20 min 51 s |
+| Dernière exécution / Last run | 2026-12-18 22 h 47 min 06 s |
 | Environnement / Environment | demo.steltix.com · Chromium |
+
+## Par module / By module
 
 | Module | Cas | PASS | FAIL | SKIP | BLOCKED | Non exécutés |
 |---|---:|---:|---:|---:|---:|---:|
 | Authentification | 8 | 8 | 0 | 0 | 0 | 0 |
-| Address Book | 6 | 5 | 0 | 0 | 1 | 0 |
-| Clients | 5 | 4 | 0 | 0 | 1 | 0 |
-| Fournisseurs | 5 | 3 | 0 | 0 | 2 | 0 |
+| Address Book | 6 | 6 | 0 | 0 | 0 | 0 |
+| Clients | 5 | 5 | 0 | 0 | 0 | 0 |
+| Fournisseurs | 5 | 5 | 0 | 0 | 0 | 0 |
 | Articles et stocks | 7 | 7 | 0 | 0 | 0 | 0 |
-| Achats | 8 | 6 | 0 | 0 | 2 | 0 |
-| Ventes | 5 | 4 | 0 | 0 | 1 | 0 |
-| Comptabilité | 8 | 7 | 0 | 0 | 1 | 0 |
+| Achats | 8 | 8 | 0 | 0 | 0 | 0 |
+| Ventes | 5 | 5 | 0 | 0 | 0 | 0 |
+| Comptabilité | 8 | 8 | 0 | 0 | 0 | 0 |
 | Contrôles | 10 | 9 | 0 | 1 | 0 | 0 |
 
-TC058 est ignoré tant qu’une personne n’a pas visionné la vidéo. Les huit cas BLOQUÉS sont des écritures non autorisées sur la démo partagée. Le taux de réussite exclut SKIP et BLOCKED.  
-TC058 is skipped until a person has reviewed the video. The eight BLOCKED cases are writes not authorized on the shared demo. Pass rate excludes SKIP and BLOCKED.
+[Résultats détaillés / Full results](docs/results.md)
 
 ## Architecture et preuves / Architecture and evidence
 
@@ -224,5 +182,5 @@ TC058 is skipped until a person has reviewed the video. The eight BLOCKED cases 
 | `Test_Results/Playwright/` | Rapport HTML natif par campagne | Native HTML report per run |
 | `Test_Results/index.html` | Tableau de bord | Dashboard |
 
-Les liens sont relatifs. Le projet conserve les anciennes preuves. Avant d’archiver les dossiers ensemble hors de `Test_Results/`, vérifie les liens avec `npm run check:reports`. Les traces peuvent contenir des cookies et des en-têtes.  
+Les liens sont relatifs. Le projet conserve les anciennes preuves. Avant d’archiver les dossiers ensemble hors de `Test_Results/`, vérifie les liens avec `npm run check:reports`. Les traces peuvent contenir des cookies et des en-têtes.
 Links are relative. The project retains earlier evidence. Verify links with `npm run check:reports` before archiving the folders together outside `Test_Results/`. Traces may contain cookies and headers.
